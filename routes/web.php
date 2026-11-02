@@ -20,7 +20,7 @@ Route::get('/', function () {
 
 Route::get('/about', function () {
     return view('about', [
-        'nama' => 'David Sundoro'
+        'nama' => 'Jonathan Adriel Livanno'
     ]);
 });
 
