@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\ContactController;
+use App\Models\About;
+use App\Models\Blog;
+use App\Models\Home;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,20 +18,25 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('home');
-});
-
+    return view('home', [
+        'home' => Home::query()->first(),
+    ]);
+})->name('home');
 
 Route::get('/about', function () {
     return view('about', [
-        'nama' => 'Jonathan Adriel Livanno'
+        'abouts' => About::query()->orderBy('id')->get(),
     ]);
-});
+})->name('about');
 
 Route::get('/blog', function () {
-    return view('blog');
-});
+    return view('blog', [
+        'blogs' => Blog::query()->latest()->get(),
+    ]);
+})->name('blog');
 
 Route::get('/contact', function () {
     return view('contact');
-});
+})->name('contact');
+
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');

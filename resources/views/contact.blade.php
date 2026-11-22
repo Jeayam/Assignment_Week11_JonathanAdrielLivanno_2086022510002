@@ -17,31 +17,55 @@
          </div>
 
          <div class="max-w-3xl mx-auto">
-            <form id="contact-form"
+            @if (session('success'))
+               <p class="mb-6 rounded-md border border-green-300 bg-green-50 p-4 text-green-800" role="status">
+                  {{ session('success') }}
+               </p>
+            @endif
+
+            @if ($errors->any())
+               <div class="mb-6 rounded-md border border-red-300 bg-red-50 p-4 text-red-800" role="alert">
+                  <p class="font-semibold">Periksa kembali data yang diisi.</p>
+                  <ul class="mt-2 list-inside list-disc">
+                     @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                     @endforeach
+                  </ul>
+               </div>
+            @endif
+
+            <form id="contact-form" method="POST" action="{{ route('contact.store') }}"
                class="grid md:grid-cols-2 gap-6 bg-white p-6 rounded-md shadow-xs border border-slate-300 md:p-8 dark:bg-neutral-800 dark:border-neutral-700">
+               @csrf
                <div>
                   <label for="name"
                      class="mb-2 text-slate-900 dark:text-slate-50 font-medium text-sm inline-block">Name</label>
-                  <input type="text" id="name" name="name" placeholder="Jonathan Adriel"
+                  <input type="text" id="name" name="name" value="{{ old('name') }}" placeholder="Jonathan Adriel" required
                      class="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 dark:text-slate-50 dark:bg-neutral-800 dark:outline-neutral-700" />
                </div>
                <div>
                   <label for="email"
                      class="mb-2 text-slate-900 dark:text-slate-50 font-medium text-sm inline-block">Email</label>
-                  <input type="email" id="email" name="email" placeholder="abcd@gmail.com"
+                  <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="abcd@gmail.com" required
                      class="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 dark:text-slate-50 dark:bg-neutral-800 dark:outline-neutral-700" />
                </div>
                <div>
                   <label for="phone" class="mb-2 text-slate-900 dark:text-slate-50 font-medium text-sm inline-block">Phone
                      number</label>
-                  <input type="tel" id="phone" name="phone" placeholder="+62 800-259-854" autocomplete="tel"
+                  <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" placeholder="+62 800-259-854" autocomplete="tel"
+                     class="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 dark:text-slate-50 dark:bg-neutral-800 dark:outline-neutral-700" />
+               </div>
+               <div>
+                  <label for="subject"
+                     class="mb-2 text-slate-900 dark:text-slate-50 font-medium text-sm inline-block">Subject</label>
+                  <input type="text" id="subject" name="subject" value="{{ old('subject') }}" required
                      class="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 dark:text-slate-50 dark:bg-neutral-800 dark:outline-neutral-700" />
                </div>
                <div class="col-span-full">
                   <div>
                      <label for="message"
                         class="mb-2 text-slate-900 dark:text-slate-50 font-medium text-sm inline-block">Message</label>
-                     <textarea placeholder="Write message" rows="6" type="text" id="message" name="message"
+                     <textarea placeholder="Write message" rows="6" id="message" name="message" required
                         class="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 dark:text-slate-50 dark:bg-neutral-800 dark:outline-neutral-700"></textarea>
                   </div>
 
